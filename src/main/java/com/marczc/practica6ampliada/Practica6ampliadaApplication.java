@@ -1,5 +1,6 @@
 package com.marczc.practica6ampliada;
 
+import com.marczc.practica6ampliada.test.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -13,9 +14,20 @@ public class Practica6ampliadaApplication {
     }
 
     @Bean
-    public CommandLineRunner run (Test tfRunner){
+    public CommandLineRunner run (TestCliente tfrunnerCliente,
+                                  TestMecanico tfrunnerMecanico,
+                                  TestOrdenReparacion tfrunnerOrdenReparacion,
+                                  TestPieza tfrunnerPieza,
+                                  TestProveedor tfrunnerProveedor,
+                                  TestVehiculo tfrunnerVehiculo
+    ){
         return  args -> {
-            tfRunner.ejecutar();
+            tfrunnerCliente.ejecutar();
+            tfrunnerMecanico.ejecutar();
+            tfrunnerOrdenReparacion.ejecutar();
+            tfrunnerPieza.ejecutar();
+            tfrunnerProveedor.ejecutar();
+            tfrunnerVehiculo.ejecutar();
         };
     }
 }
